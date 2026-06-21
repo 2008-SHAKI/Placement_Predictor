@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Placement Predictor</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+}
+
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    width: 420px;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    color: white;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    text-align: center;
+    color: #00ffe1;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 5px #00ffe1;}
+    to {text-shadow: 0 0 20px #00ffe1;}
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #00ffe1;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #00c9b7;
+}
+
+label {
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Placement Predictor</h1>
+
+    <form action="/predict" method="post">
+
+        <label>CGPA</label>
+        <input type="text" name="cgpa" required>
+
+        <label>Aptitude</label>
+        <select name="aptitude">
+            <option value="0">Poor</option>
+            <option value="1">Average</option>
+            <option value="2">Good</option>
+            <option value="3">Excellent</option>
+        </select>
+
+        <label>Communication</label>
+        <select name="communication">
+            <option value="0">Poor</option>
+            <option value="1">Average</option>
+            <option value="2">Good</option>
+            <option value="3">Excellent</option>
+        </select>
+
+        <label>Internship</label>
+        <select name="internship">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>Training</label>
+        <select name="training">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>Coding Skill</label>
+        <select name="coding">
+            <option value="0">Poor</option>
+            <option value="1">Average</option>
+            <option value="2">Good</option>
+            <option value="3">Excellent</option>
+        </select>
+
+        <label>Projects</label>
+        <select name="projects">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2-3</option>
+            <option value="3">4+</option>
+        </select>
+
+        <button type="submit">Predict Placement</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
